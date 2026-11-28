@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taranis Black — Panel Ejecutivo IA | Ruta 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-mark">TB</div>
+    <div>
+      <div class="brand-name">TARANIS BLACK</div>
+      <div class="brand-sub">Panel Ejecutivo IA | Ejercicio 2026</div>
+    </div>
+  </div>
+  <div class="topbar-meta" id="meta-info">Cargando...</div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="nav-tabs" id="nav-tabs">
+  <button class="nav-tab active" data-tab="dre">📊 DRE 2026</button>
+  <button class="nav-tab" data-tab="anomalias">🔍 Anomalías</button>
+  <button class="nav-tab" data-tab="simulador">⚡ Simulador T1 2027</button>
+  <button class="nav-tab" data-tab="lean">🏭 Lean (SIPOC + 6M)</button>
+  <button class="nav-tab" data-tab="ruta0">🧭 Ruta 0 — Gobernanza</button>
+</nav>
+
+<main class="main">
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TAB 1: RESUMEN & DRE 2026
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="tab-panel active" id="tab-dre">
+    <div class="section-header">
+      <h2>📊 Resumen Ejecutivo — DRE Anual 2026</h2>
+      <p>Estado de Resultados comparado Presupuestado vs. Real | Fuente: 05_Finanzas_Presupuesto_vs_Real.xlsx (auditado)</p>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <h3>EBITDA Trimestral — Presupuestado vs. Real (USD)</h3>
+        <div class="chart-wrap"><canvas id="chart-ebitda"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Ingresos Netos Trimestrales — Presupuestado vs. Real (USD)</h3>
+        <div class="chart-wrap"><canvas id="chart-netos"></canvas></div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3>DRE Resumida 2026 (USD)</h3>
+      <table id="dre-table">
+        <thead>
+          <tr>
+            <th>Cuenta</th>
+            <th>Presupuestado</th>
+            <th>Real</th>
+            <th>Variación (USD)</th>
+            <th>Var. %</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="dre-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TAB 2: ANOMALÍAS & AUDITORÍA
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-anomalias">
+    <div class="section-header">
+      <h2>🔍 Anomalías Críticas & Hallazgos de Auditoría</h2>
+      <p>5 fugas operativas que explican el 85.3% de la brecha de EBITDA (-$4.08M) | Ruta 4 — Etapa 1</p>
+    </div>
+
+    <div class="findings-grid" id="findings-grid"></div>
+
+    <div class="chart-card mb-4" style="margin-bottom:24px">
+      <h3>Top 5 Anomalías Críticas — Sobrecosto vs. Presupuesto (USD)</h3>
+      <div class="chart-wrap" style="height:220px"><canvas id="chart-anomalias"></canvas></div>
+    </div>
+
+    <div class="table-card">
+      <h3>Detalle de Fugas Operativas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Anomalía</th><th>Presupuestado (Ref.)</th><th>Sobrecosto Real</th><th>% de Brecha Total</th><th>Prioridad</th>
+          </tr>
+        </thead>
+        <tbody id="anomalias-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="table-card mt-4">
+      <h3>Cuellos de Botella Operativos — Hoja 3 (USD/año)</h3>
+      <table>
+        <thead>
+          <tr><th>Proceso</th><th>Impacto Anual Estimado</th><th>Causa Raíz</th></tr>
+        </thead>
+        <tbody id="cuellos-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TAB 3: SIMULADOR T1 2027
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-simulador">
+    <div class="section-header">
+      <h2>⚡ Simulador What-If — Proyección T1 2027</h2>
+      <p>Base T4 2026: B2B $9,050,000 · D2C $4,350,000 · Impuesto incidentes: 17.0% · IRPJ/CSLL: 34.0% s/ EBT</p>
+    </div>
+
+    <div class="sim-layout">
+      <div class="sim-controls">
+        <h3>⚙️ Parámetros del Escenario IA</h3>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span class="slider-name">Convergencia de Anomalías</span>
+            <span class="slider-val" id="val-convergencia">50%</span>
+          </div>
+          <input type="range" id="sl-convergencia" min="0" max="100" value="50" step="5">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px"><span>0% (Inercial)</span><span>100% (Óptimo)</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span class="slider-name">Crecimiento B2B QoQ (IA)</span>
+            <span class="slider-val" id="val-b2b">7.5%</span>
+          </div>
+          <input type="range" id="sl-b2b" min="2" max="12" value="7.5" step="0.5">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-top:4px"><span>2% (conservador)</span><span>12% (agresivo)</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span class="slider-name">Crecimiento D2C QoQ</span>
+            <span class="slider-val" id="val-d2c">8.0%</span>
+          </div>
+          <input type="range" id="sl-d2c" min="2" max="15" value="8" step="0.5">
+        </div>
+
+        <div style="margin-top: 20px; padding: 12px; background: var(--bg-elevated); border-radius: var(--radius-md);">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">ESCENARIO INERCIAL (Sin IA)</div>
+          <div style="font-size:11px;color:var(--text-secondary);">B2B +5.0% QoQ · D2C +8.0% QoQ · 0% convergencia</div>
+          <div style="font-size:14px;font-family:var(--font-mono);margin-top:6px;color:var(--text-primary)">EBITDA: <span id="inercial-ebitda">—</span></div>
+          <div style="font-size:14px;font-family:var(--font-mono);">Lucro: <span id="inercial-lucro">—</span></div>
+        </div>
+      </div>
+
+      <div class="sim-results">
+        <div class="sim-compare">
+          <div class="sim-scenario">
+            <h4>📉 Escenario Inercial</h4>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Ingresos Brutos</div>
+              <div class="sim-metric-value" id="i-brutos">—</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">EBITDA</div>
+              <div class="sim-metric-value" id="i-ebitda">—</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Margen EBITDA</div>
+              <div class="sim-metric-value" id="i-margen">—</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Lucro Líquido</div>
+              <div class="sim-metric-value" id="i-lucro">—</div>
+            </div>
+          </div>
+          <div class="sim-scenario highlight">
+            <h4>🤖 Escenario IA — Fase 1</h4>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Ingresos Brutos</div>
+              <div class="sim-metric-value" id="ia-brutos">—</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">EBITDA</div>
+              <div class="sim-metric-value pos" id="ia-ebitda">—</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Margen EBITDA</div>
+              <div class="sim-metric-value" id="ia-margen">—</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">Lucro Líquido</div>
+              <div class="sim-metric-value pos" id="ia-lucro">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Comparación EBITDA & Lucro Líquido — T1 2027</h3>
+          <div class="chart-wrap" style="height:220px"><canvas id="chart-sim"></canvas></div>
+        </div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+          <div style="font-size:11px;color:var(--text-secondary);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Delta IA vs. Inercial</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <div style="font-size:11px;color:var(--text-muted)">ΔEBITDA</div>
+              <div style="font-size:22px;font-family:var(--font-mono);color:var(--success)" id="delta-ebitda">—</div>
+            </div>
+            <div>
+              <div style="font-size:11px;color:var(--text-muted)">ΔLucro Líquido</div>
+              <div style="font-size:22px;font-family:var(--font-mono);color:var(--success)" id="delta-lucro">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TAB 4: LEAN — SIPOC + ISHIKAWA
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-lean">
+    <div class="section-header">
+      <h2>🏭 Diagnóstico Lean — SIPOC & Ishikawa 6M</h2>
+      <p>Proceso: Aprobación de pedidos, Facturación y Despacho B2B | Ruta 4 — Etapa 1 Obligatoria</p>
+    </div>
+
+    <div class="table-card mb-4" style="margin-bottom:24px">
+      <h3>Matriz SIPOC — Flujo de Pedidos Corporativos B2B</h3>
+      <table class="sipoc-table">
+        <thead>
+          <tr>
+            <th>🏭 Suppliers (Proveedores)</th>
+            <th>📥 Inputs (Entradas)</th>
+            <th>⚙️ Process (Macroproceso)</th>
+            <th>📤 Outputs (Salidas)</th>
+            <th>👥 Customers (Clientes)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><ul>
+              <li>Consultores B2B / SDRs</li>
+              <li>Clientes Corporativos</li>
+              <li>Serasa Experian (buró)</li>
+              <li>Gerente Financiero</li>
+              <li>CD Joinville/SC + Transportadoras</li>
+            </ul></td>
+            <td><ul>
+              <li>Propuesta firmada en PDF</li>
+              <li>Datos CNPJ / IE / Dirección</li>
+              <li>Score financiero y protestas</li>
+              <li>Autorización formal por email</li>
+              <li>Tabla de fletes y rutas logísticas</li>
+            </ul></td>
+            <td><ol>
+              <li>Recepción y triaje de propuestas</li>
+              <li>Consulta al buró de crédito (40 min/pedido)</li>
+              <li>Submisión y aprobación de crédito</li>
+              <li>Emisión de NF-e y boletos 30/60/90</li>
+              <li>Transmisión de orden al CD y despacho</li>
+            </ol></td>
+            <td><ul>
+              <li>Órdenes de venta registradas</li>
+              <li>Dossier y dictamen de crédito</li>
+              <li>Autorización formal de facturación</li>
+              <li>DANFE, XML NF-e y boletos bancarios</li>
+              <li>Picking List y Minuta de Embarque</li>
+            </ul></td>
+            <td><ul>
+              <li>Asistentes financieros (análisis)</li>
+              <li>Gerente Financiero (aprobación)</li>
+              <li>Facturación / Contabilidad</li>
+              <li>Cliente comprador (recibe NF/boleto)</li>
+              <li>CD Joinville y Transportadora</li>
+            </ul></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ISHIKAWA SVG -->
+    <div class="ishikawa-wrap">
+      <h3>Diagrama de Ishikawa 6M — Retraso de 5 días en el cierre contable y facturación B2B</h3>
+      <svg class="ishikawa-svg" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background -->
+        <rect width="900" height="400" fill="#16161f"/>
+
+        <!-- BACKBONE (spine) -->
+        <line x1="80" y1="200" x2="820" y2="200" stroke="#c8a84b" stroke-width="3"/>
+
+        <!-- HEAD (problem box) -->
+        <rect x="722" y="150" width="170" height="100" rx="6" fill="#2a1a00" stroke="#c8a84b" stroke-width="2"/>
+        <text x="807" y="193" text-anchor="middle" fill="#c8a84b" font-size="11" font-weight="700" font-family="Inter,sans-serif">PROBLEMA</text>
+        <text x="807" y="207" text-anchor="middle" fill="#f0ede6" font-size="9.5" font-family="Inter,sans-serif">Ciclo de aprobación</text>
+        <text x="807" y="220" text-anchor="middle" fill="#f0ede6" font-size="9.5" font-family="Inter,sans-serif">+5 días hábiles</text>
+        <text x="807" y="233" text-anchor="middle" fill="#e05252" font-size="9" font-family="Inter,sans-serif">≈ $3.89M/año</text>
+
+        <!-- ARROW to head -->
+        <polygon points="720,196 710,192 710,208" fill="#c8a84b"/>
+
+        <!-- === TOP BONES (causes above spine) === -->
+        <!-- 1. MÉTODO -->
+        <line x1="160" y1="200" x2="220" y2="100" stroke="#5b8df5" stroke-width="2"/>
+        <text x="175" y="88" fill="#5b8df5" font-size="11" font-weight="700" font-family="Inter,sans-serif">1. Método</text>
+        <line x1="195" y1="145" x2="250" y2="130" stroke="#5b8df5" stroke-width="1" stroke-dasharray="3"/>
+        <text x="252" y="128" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Sin POP documentados</text>
+        <line x1="195" y1="155" x2="255" y2="143" stroke="#5b8df5" stroke-width="1" stroke-dasharray="3"/>
+        <text x="257" y="141" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Flujo por email informal</text>
+        <line x1="195" y1="165" x2="255" y2="158" stroke="#5b8df5" stroke-width="1" stroke-dasharray="3"/>
+        <text x="257" y="156" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Sin alzada automática</text>
+
+        <!-- 2. MÁQUINA -->
+        <line x1="360" y1="200" x2="420" y2="80" stroke="#4caf80" stroke-width="2"/>
+        <text x="375" y="68" fill="#4caf80" font-size="11" font-weight="700" font-family="Inter,sans-serif">2. Máquina</text>
+        <line x1="395" y1="140" x2="450" y2="122" stroke="#4caf80" stroke-width="1" stroke-dasharray="3"/>
+        <text x="452" y="120" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">ERP sin integración API</text>
+        <line x1="395" y1="152" x2="453" y2="137" stroke="#4caf80" stroke-width="1" stroke-dasharray="3"/>
+        <text x="455" y="135" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Sin OCR en propuestas PDF</text>
+        <line x1="395" y1="164" x2="453" y2="153" stroke="#4caf80" stroke-width="1" stroke-dasharray="3"/>
+        <text x="455" y="151" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">3 planillas no sincronizadas</text>
+
+        <!-- 3. MEDICIÓN -->
+        <line x1="560" y1="200" x2="620" y2="90" stroke="#ffa500" stroke-width="2"/>
+        <text x="575" y="78" fill="#ffa500" font-size="11" font-weight="700" font-family="Inter,sans-serif">3. Medición</text>
+        <line x1="595" y1="145" x2="648" y2="128" stroke="#ffa500" stroke-width="1" stroke-dasharray="3"/>
+        <text x="650" y="126" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Sin SLA por etapa</text>
+        <line x1="595" y1="157" x2="648" y2="143" stroke="#ffa500" stroke-width="1" stroke-dasharray="3"/>
+        <text x="650" y="141" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Retrasos visibles al cierre</text>
+
+        <!-- === BOTTOM BONES (causes below spine) === -->
+        <!-- 4. MANO DE OBRA -->
+        <line x1="200" y1="200" x2="260" y2="300" stroke="#e05252" stroke-width="2"/>
+        <text x="175" y="330" fill="#e05252" font-size="11" font-weight="700" font-family="Inter,sans-serif">4. Mano de Obra</text>
+        <line x1="235" y1="250" x2="290" y2="260" stroke="#e05252" stroke-width="1" stroke-dasharray="3"/>
+        <text x="292" y="258" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Equipo financiero sobrecargado</text>
+        <line x1="235" y1="264" x2="291" y2="276" stroke="#e05252" stroke-width="1" stroke-dasharray="3"/>
+        <text x="293" y="274" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Burnout en cierres mensuales</text>
+        <line x1="235" y1="278" x2="291" y2="292" stroke="#e05252" stroke-width="1" stroke-dasharray="3"/>
+        <text x="293" y="290" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Liderazgo centraliza aprobación</text>
+
+        <!-- 5. MATERIAL -->
+        <line x1="400" y1="200" x2="460" y2="310" stroke="#c880ff" stroke-width="2"/>
+        <text x="390" y="338" fill="#c880ff" font-size="11" font-weight="700" font-family="Inter,sans-serif">5. Material</text>
+        <line x1="435" y1="255" x2="490" y2="264" stroke="#c880ff" stroke-width="1" stroke-dasharray="3"/>
+        <text x="492" y="262" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Propuestas incompletas</text>
+        <line x1="435" y1="269" x2="490" y2="280" stroke="#c880ff" stroke-width="1" stroke-dasharray="3"/>
+        <text x="492" y="278" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Código prod. ≠ ERP</text>
+        <line x1="435" y1="283" x2="490" y2="296" stroke="#c880ff" stroke-width="1" stroke-dasharray="3"/>
+        <text x="492" y="294" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Sin validación previa de CNPJ</text>
+
+        <!-- 6. MEDIO AMBIENTE -->
+        <line x1="590" y1="200" x2="640" y2="300" stroke="#ff8c69" stroke-width="2"/>
+        <text x="580" y="328" fill="#ff8c69" font-size="11" font-weight="700" font-family="Inter,sans-serif">6. Medio Ambiente</text>
+        <line x1="620" y1="252" x2="668" y2="262" stroke="#ff8c69" stroke-width="1" stroke-dasharray="3"/>
+        <text x="670" y="260" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">SP (ventas) vs SC (CD)</text>
+        <line x1="620" y1="266" x2="668" y2="278" stroke="#ff8c69" stroke-width="1" stroke-dasharray="3"/>
+        <text x="670" y="276" fill="#9a97a0" font-size="8.5" font-family="Inter,sans-serif">Cultura reactiva "apaga-incendios"</text>
+
+        <!-- Label -->
+        <text x="450" y="20" text-anchor="middle" fill="#9a97a0" font-size="11" font-family="Inter,sans-serif">Análisis de Causa Raíz — Diagrama de Ishikawa 6M | Taranis Black 2026</text>
+      </svg>
+    </div>
+
+    <div class="root-causes-grid">
+      <div class="root-cause-card">
+        <h4>🔴 Causa Raíz 1: Homologación manual de crédito</h4>
+        <div class="impact">$1,250,000/año</div>
+        <p>40 min/pedido por consulta manual al Serasa + espera de 24-48h de aprobación de gerencia → pedidos cancelados por lentitud. Dimensión: Máquina + Método.</p>
+      </div>
+      <div class="root-cause-card">
+        <h4>🔴 Causa Raíz 2: Errores en la transcripción manual al ERP</h4>
+        <div class="impact">$960,000/año</div>
+        <p>Propuestas PDF copiadas a mano generan errores de producto/flete (CIF/FOB), provocando reentregas y fletes expresos de emergencia (+2 p.p. sobre el techo). Dimensión: Máquina + Material.</p>
+      </div>
+      <div class="root-cause-card">
+        <h4>🔴 Causa Raíz 3: Cobranza no automatizada (PDD B2B)</h4>
+        <div class="impact">$1,110,000/año</div>
+        <p>Recordatorios de pago enviados manualmente por email → inadimplencia sobre 90 días alcanza 3.4% (meta: 1.2%). Dimensión: Mano de Obra + Medición.</p>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <h3>⚡ Intervención Prioritaria — Etapas 1-3: OCR + Alzada de Crédito</h3>
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>Acción</th><th>Tecnología</th><th>Impacto esperado</th><th>Plazo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-warn">Etapa 1</span></td>
+            <td>Implementar OCR para extracción automática de propuestas PDF</td>
+            <td>Google Document AI / AWS Textract</td>
+            <td>-80% tiempo digitación (40→8 min/pedido)</td>
+            <td>Mes 1-2</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-warn">Etapa 2</span></td>
+            <td>Motor de reglas de alzada automática (score + valor + histórico)</td>
+            <td>Python rules engine + API Serasa</td>
+            <td>Aprobaciones &lt;4h para 65% de pedidos</td>
+            <td>Mes 2-3</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-info">Etapa 3</span></td>
+            <td>Dashboard BI + alertas automáticas de PDD y SLA</td>
+            <td>Power BI / Looker + WhatsApp API</td>
+            <td>-70% inadimplencia &gt;90 días</td>
+            <td>Mes 3-5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TAB 5: RUTA 0 — AI CANVAS, MATRIZ, GOBERNANZA PERÚ
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-ruta0">
+    <div class="section-header">
+      <h2>🧭 Ruta 0 — Gobernanza IA, Canvas & Matriz Estratégica</h2>
+      <p>Base estratégica obligatoria | Cumplimiento legislación Perú: Ley N.º 29733, Ley N.º 31814, D.S. N.º 115-2025-PCM</p>
+    </div>
+
+    <!-- AI CANVAS -->
+    <div style="margin-bottom:24px">
+      <div style="font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px">AI Canvas — 8 Bloques | Taranis Black</div>
+      <div class="canvas-grid">
+        <div class="canvas-block">
+          <h4>🎯 Problema de Negocio</h4>
+          <p>Ciclo de aprobación-facturación-despacho B2B toma 5 días útiles (meta: 24h), generando $3.89M/año en pérdidas operativas y 22.8% de turnover.</p>
+        </div>
+        <div class="canvas-block">
+          <h4>👤 Usuarios & Stakeholders</h4>
+          <p>Asistentes financieros, Gerente Financiero, Consultores B2B, Equipo CD Joinville. Decisora: CEO Taranis Black.</p>
+        </div>
+        <div class="canvas-block">
+          <h4>🤖 Solución de IA Propuesta</h4>
+          <p>OCR + motor de reglas de crédito automatizado + dashboard predictivo de PDD. Tipo: IA Tradicional (reglas) + IA Generativa (extracción) + IA Predictiva (scoring).</p>
+        </div>
+        <div class="canvas-block">
+          <h4>📊 Datos Disponibles</h4>
+          <p>DRE 2026 auditada, 20 leads B2B ($4.69M pipeline), 280 colaboradores, histórico de pedidos ERP, score Serasa, tablas de fletes.</p>
+        </div>
+        <div class="canvas-block">
+          <h4>✅ Métricas de Éxito</h4>
+          <p>Ciclo de aprobación: 48h → &lt;4h. Reentregas: 2.8% → &lt;0.8%. PDD: 3.4% → &lt;1.5%. EBITDA T1 2027: +$765K vs inercial.</p>
+        </div>
+        <div class="canvas-block">
+          <h4>⚠️ Riesgos & Limitaciones</h4>
+          <p>Sesgo en scoring crediticio (sobreajuste a historial), dependencia del ERP legado, resistencia del equipo financiero al cambio, privacidad CNPJ bajo LGPD/Ley 29733.</p>
+        </div>
+        <div class="canvas-block">
+          <h4>🏛️ Supervisión Humana (HITL)</h4>
+          <p>Alzada automática para &lt;$50K + score &gt;700 (aprobación autónoma). Score &lt;600 o &gt;$200K: revisión obligatoria del Gerente en 2h. Comité de IA mensual.</p>
+        </div>
+        <div class="canvas-block">
+          <h4>💰 ROI Estimado</h4>
+          <p>Inversión Fase 1: ~$180K. Ahorro anual: $1.25M (crédito) + $960K (reentregas) + $1.11M (PDD) = $3.32M/año. Payback: &lt;1 trimestre.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATRIZ ESFUERZO × IMPACTO -->
+    <div class="matrix-wrap">
+      <h3>Matriz Esfuerzo × Impacto — 4 Iniciativas de IA</h3>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center">
+        <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--text-muted);text-align:center;padding:8px 0">↑ IMPACTO ALTO ——— IMPACTO BAJO ↓</div>
+        <div>
+          <div class="matrix-grid">
+            <div class="matrix-quadrant" style="border-bottom:1px solid var(--border);border-right:1px solid var(--border);">
+              <h5>🏆 Quick Wins (Alto Impacto, Bajo Esfuerzo)</h5>
+              <div>
+                <span class="matrix-item">#1 OCR + Alzada Crédito</span>
+                <span class="matrix-item">#3 Dashboard BI + PDD</span>
+              </div>
+              <div class="quadrant-label">← Bajo Esfuerzo</div>
+            </div>
+            <div class="matrix-quadrant" style="border-bottom:1px solid var(--border);">
+              <h5>🎯 Proyectos Clave (Alto Impacto, Alto Esfuerzo)</h5>
+              <div>
+                <span class="matrix-item secondary">#2 Auto NF-e + ERP</span>
+                <span class="matrix-item secondary">#4 Modernización ERP</span>
+              </div>
+              <div class="quadrant-label">Alto Esfuerzo →</div>
+            </div>
+            <div class="matrix-quadrant" style="border-right:1px solid var(--border);">
+              <h5>📌 Fill-ins (Bajo Impacto, Bajo Esfuerzo)</h5>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:8px">Automatización de reportes estándar</div>
+            </div>
+            <div class="matrix-quadrant">
+              <h5>⏳ Proyectos Largos (Bajo Impacto, Alto Esfuerzo)</h5>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:8px">Cambio completo de ERP sin procesos definidos</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;font-size:10px;color:var(--text-muted);margin-top:6px">← ESFUERZO BAJO ——————————————————————————————— ESFUERZO ALTO →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOBERNANZA PERÚ -->
+    <div style="font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px">Marco Legal — Gobernanza IA en Perú</div>
+    <div class="compliance-grid">
+      <div class="law-card">
+        <h4>Ley N.º 29733 + D.S. 016-2024-JUS</h4>
+        <p><strong>Protección de Datos Personales</strong></p>
+        <ul>
+          <li>ODP (Oficial de Datos Personales) supervisa uso de datos personales en scoring</li>
+          <li>Notificación de brechas de seguridad: hasta 48 horas ante la ANPD</li>
+          <li>Consentimiento explícito para scoring crediticio automatizado</li>
+          <li>Derecho de oposición a decisiones 100% automatizadas</li>
+        </ul>
+      </div>
+      <div class="law-card">
+        <h4>Ley N.º 31814 + D.S. 115-2025-PCM</h4>
+        <p><strong>Gobernanza de IA en Perú</strong></p>
+        <ul>
+          <li>Registro de sistemas de IA de alto riesgo (scoring crediticio)</li>
+          <li>Evaluación de impacto algorítmico (EIA) obligatoria</li>
+          <li>Comité de ética en IA: representante RRHH + Legal + Tech</li>
+          <li>Auditoría anual de sesgos por tercero independiente</li>
+        </ul>
+      </div>
+      <div class="law-card">
+        <h4>LGPD Brasil (armonización)</h4>
+        <p><strong>Lei Geral de Proteção de Dados</strong></p>
+        <ul>
+          <li>Clientes B2B brasileños: LGPD aplica a datos compartidos</li>
+          <li>Revisão humana de decisões autônomas (Art. 20)</li>
+          <li>DPO (Encarregado) designado para datos cross-border</li>
+          <li>Harmonización con estándares ISO/IEC 27001</li>
+        </ul>
+      </div>
+      <div class="law-card">
+        <h4>Política IA Responsable Taranis</h4>
+        <p><strong>Qué se permite / prohíbe</strong></p>
+        <ul>
+          <li>✅ Scoring automático ≤$50K + score ≥700</li>
+          <li>✅ Extracción OCR de propuestas PDF propias</li>
+          <li>❌ Decisiones 100% autónomas &gt;$200K</li>
+          <li>❌ Uso de datos sensibles (raza, género) en scoring</li>
+          <li>❌ Modelos sin trazabilidad (black box total)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- People Analytics KPIs -->
+    <div class="kpi-grid" id="kpi-ruta0"></div>
+  </div>
+
+</main>
+
+<footer class="footer-bar">
+  <span>Taranis Black | Panel Ejecutivo IA — Challenge ONE G11 AI for Business</span>
+  <span>Autor: Antony Jean Pier Asto Cuya | Ruta 4 — Finanzas y Operaciones | 2026</span>
+</footer>
+
+<script src="metrics_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
